@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.20.21
+# v0.20.28
 
 using Markdown
 using InteractiveUtils
@@ -73,7 +73,7 @@ end
 # ╔═╡ 846d5c93-7703-4af1-9c17-3aca9fe03028
 
 let
-	f(x)::Float64= sin(x)
+	f(x)::Float64 = sin(x)
 	a::Float64, b::Float64 = 0.0, 1pi
 	n::Int = n_steps
 	method::String = approximation_method
@@ -84,19 +84,21 @@ let
 
 	fig = Figure(size=(500, 400))
 	ax = Axis(fig[1,1]; title=title, xlabel="x")
-
+	px::Vector{Float64} = [0.0]
+	py::Vector{Float64} = [0.0]
+	
 	xs = range(a, b, n+1)	
 	for i in 2:n+1
 		u, v = xs[i-1], xs[i]
 		fu, fv = f(u), f(v)
 
-		px = [u,     v,  v,  u]
-		py = [0.0, 0.0, fv, fv]
+		px = Float64[u,     v,  v,  u]
+		py = Float64[0.0, 0.0, fv, fv]
 
 		if method == "trapezoid"
-			px = [u, v,  v,  u]
-			py = [0, 0, fv, fu]
-		elseif method=="Simpsons"
+			px = Float64[u, v,  v,  u]
+			py = Float64[0, 0, fv, fu]
+		elseif method == "Simpsons"
 			c = u/2 + v/2
 			# points u,c,v
 			l1(x) =       (x-c)*(x-v) /      (u-c)/(u-v)
@@ -106,16 +108,15 @@ let
 			l(x) = f(u)*l1(x) + f(c)*l2(x) + f(v)*l3(x) 
 			ts′ = range(v, u, 15)
 			px = vcat(u, v, ts′...)
-			py = [0, 0, [l(t) for t in ts′]...]
+			py = Float64[0, 0, [l(t) for t in ts′]...]
 		end
 
 		poly!(ax, px, py; color=(255/255, 70/255, 162/255,0.25), strokecolor=:black)
 	end	
 
 	ts = range(a, b, 251)
-	ys = Float64[f(t) for t in ts]
-	lines!(ax, ts, ys; color=:black)
-	lines!(ax, [a, b], [0.0, 0.0]; color=:black)
+	lines!(ax, ts, f; color=:black)
+	lines!(ax, [a, b], zero; color=:black)
 
 fig
 
