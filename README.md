@@ -5,6 +5,7 @@ This repository has various animations for CalculusWithJulia
 
 Each is generated using the very neat [Snapshot.jl](https://github.com/GroupTherapyOrg/Snapshot.jl) package. This can turn many Pluto notebooks into standalone, interactive webpages.
 
+Derivative related animations
 
 * [Derivative of a function](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/derivative-f-fprime.html)
 
@@ -16,15 +17,18 @@ Each is generated using the very neat [Snapshot.jl](https://github.com/GroupTher
 
 * [Newton's method](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/newton.html)
 
+Integration related animations
 
 * [Approximating integrals](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/integration-riemann.html)
 
 * [Fundamental theorem of calculus---derivative of integral](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/integration-ftc.html)
 
+Taylor polynomial animations
+
 * [Taylor polynomials](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/taylor-polynomial.html
 )
 
-Several optimization animations:
+Optimization animations:
 
 * [Distance to a curve](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/optimization-distance-to-curve.html)
 
@@ -41,7 +45,7 @@ Several optimization animations:
 Some curves with parameters
 
 
-* [Devil's curve](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/devils-curve.html)
+* [Devil's curve](https://raw.githack.com/jverzani/CalculusWithJuliaAnimations/refs/heads/main/notebooks/curves-devils-curve.html)
 
 
 Snapshot is pretty great, but there are some Pluto notebooks which don't readily compile to Wasm-ready animations.
